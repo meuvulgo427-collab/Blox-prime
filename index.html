@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOX PRIME | BlackR4</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080811;color:white;font-family:Arial,sans-serif}
+header{background:linear-gradient(135deg,#16052c,#7020bd,#16052c);padding:35px 15px;text-align:center;border-bottom:3px solid #b34cff}
+header h1{font-size:35px;letter-spacing:3px;text-shadow:0 0 20px #c084fc}
+header p{margin-top:12px;color:#e5c9ff;letter-spacing:5px}
+.banner{text-align:center;padding:30px 10px}.banner h2{color:#c084fc;margin-bottom:10px}
+.container{max-width:1100px;margin:auto;padding:15px}
+.categoria{color:#c084fc;border-left:4px solid #a855f7;padding-left:12px;margin:35px 0 20px}
+.produtos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:#171526;border:1px solid #512581;border-radius:15px;padding:20px;text-align:center}
+.emoji{font-size:42px;margin-bottom:15px}.card h3{font-size:16px;min-height:40px}
+.preco{color:#4cff91;font-size:23px;font-weight:bold;margin:18px 0}
+button{background:linear-gradient(90deg,#7020bd,#a43cf0);color:white;border:0;padding:13px;border-radius:9px;width:100%;font-weight:bold;cursor:pointer}
+.cupom{margin-top:40px;background:#171126;border:2px solid #963be0;border-radius:15px;padding:25px 15px;text-align:center}
+.cupom h2{color:#d8a5ff;margin-bottom:15px}.codigo{color:#4cff91;font-size:30px;font-weight:bold;margin:15px}
+input{width:100%;max-width:300px;padding:13px;border-radius:8px;border:1px solid #a855f7;background:#080811;color:white;margin:10px 0;text-align:center}
+#mensagem{margin-top:12px;color:#4cff91}
+footer{text-align:center;padding:30px;margin-top:40px;background:#11101b;color:#999;border-top:1px solid #512581}
+footer h2{color:#c084fc;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header><h1>⚡ BLOX PRIME ⚡</h1><p>BLACKR4</p></header>
+<div class="banner"><h2>🔥 BEM-VINDO À BLOX PRIME</h2><p>Os melhores produtos estão aqui!</p></div>
+<div class="container">
+<h2 class="categoria">🐲 FRUTAS FÍSICAS</h2><div class="produtos" id="frutas"></div>
+<h2 class="categoria">👑 CONTAS</h2><div class="produtos" id="contas"></div>
+<h2 class="categoria">🍎 CONTAS COM FRUTAS</h2><div class="produtos" id="especiais"></div>
+<div class="cupom"><h2>🎁 CUPOM DE DESCONTO</h2><p>Ganhe 10% de desconto!</p><div class="codigo">DESC10</div>
+<input id="codigo" placeholder="Digite seu cupom"><button onclick="aplicarCupom()">APLICAR CUPOM</button><p id="mensagem"></p></div>
+</div>
+<footer><h2>⚡ BLOX PRIME ⚡</h2><p>Proprietário: BlackR4</p><br><p>© 2026 - Todos os direitos reservados.</p></footer>
+<script>
+const frutas=[["🐲","Dragon East Física",70],["🐉","Dragon West Física",80.90],["🎮","Control Física",8.90],["🦊","Kitsune Física",12.90],["🐯","Tiger Física",7.90],["❄️","Yeti Física",7.90],["💨","Gas Física",5.50],["☠️","Venom Física",10],["🍩","Dough Física",3.50],["🦖","T-Rex Física",3.90],["⚡","Rumble Lightning Física",4.90],["🌀","Portal Física",2.90],["🧘","Buddha Física",2.90]];
+const contas=[["👤","Conta Level 1000",1.50],["🥋","Conta com God Human",2],["🩸","Conta com Sanguine Art",2.50],["⚔️","Conta com CDK",2.30]];
+const especiais=[["🔥","Conta com Hellfire",7.50],["🍎","Fruta Mítica Aleatória",2]];
+let desconto=false;
+function dinheiro(v){return v.toFixed(2).replace(".",",")}
+function criarProdutos(lista,id){const area=document.getElementById(id);lista.forEach(item=>{const card=document.createElement("div");card.className="card";const emoji=document.createElement("div");emoji.className="emoji";emoji.textContent=item[0];const nome=document.createElement("h3");nome.textContent="[Blox Fruits] "+item[1];const preco=document.createElement("div");preco.className="preco";preco.textContent="R$ "+dinheiro(item[2]);const botao=document.createElement("button");botao.textContent="🛒 COMPRAR";botao.onclick=()=>comprar(item[1],item[2]);card.append(emoji,nome,preco,botao);area.appendChild(card)})}
+criarProdutos(frutas,"frutas");criarProdutos(contas,"contas");criarProdutos(especiais,"especiais");
+function aplicarCupom(){const c=document.getElementById("codigo").value.trim().toUpperCase();const m=document.getElementById("mensagem");if(c==="DESC10"){desconto=true;m.textContent="✅ CUPOM APLICADO! 10% OFF!"}else{desconto=false;m.textContent="❌ CUPOM INVÁLIDO!"}}
+function comprar(nome,preco){const valor=desconto?preco*.90:preco;const texto="Olá! Quero comprar na BLOX PRIME! ⚡\n\nProduto: "+nome+"\nPreço: R$ "+dinheiro(valor)+"\n"+(desconto?"Cupom: DESC10 (-10%)\n":"")+"\nVim pelo site BLOX PRIME!";window.open("https://wa.me/5581992489882?text="+encodeURIComponent(texto),"_blank")}
+</script>
+</body>
+</html>
