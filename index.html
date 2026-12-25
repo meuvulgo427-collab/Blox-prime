@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOX PRIME</title>
+<style>
+:root{--bg:#090711;--panel:#151022;--purple:#8b5cf6;--light:#c4b5fd;--text:#f5f3ff;--muted:#b8aecb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#24113f 0,#090711 48%);color:var(--text);font-family:Arial,sans-serif}
+header{text-align:center;padding:30px 16px 22px;border-bottom:1px solid #38245b}
+h1{margin:0;color:#c4b5fd;font-size:clamp(2rem,7vw,3.2rem);letter-spacing:3px;text-shadow:0 0 18px #8b5cf6}
+header p{color:var(--muted);margin:9px 0 0}
+main{max-width:1100px;margin:auto;padding:22px 14px 50px}
+h2{color:#c4b5fd;border-left:4px solid var(--purple);padding-left:12px;margin:28px 0 16px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}
+.product{background:linear-gradient(150deg,#1b142a,#100c19);border:1px solid #382653;border-radius:14px;padding:14px;text-align:center;box-shadow:0 8px 24px #0005}
+.art{height:112px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.fallback{font-size:65px;filter:drop-shadow(0 0 12px #9b70ff)}
+.art .game-icon{width:92px;height:92px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:53px;border:1px solid #7650a8;box-shadow:inset 0 0 22px #ffffff12,0 0 22px #8b5cf655}
+.art .cdk{background:radial-gradient(circle at 50% 35%,#633b91,#160d24 72%)}
+.art .sanguine{background:radial-gradient(circle at 50% 35%,#9d315d,#210d24 72%)}
+.art .godhuman{background:radial-gradient(circle at 50% 35%,#a56b29,#21140c 72%)}
+.product h3{font-size:15px;min-height:36px;margin:7px 0;color:#fff}
+.price{font-weight:bold;color:#c4b5fd;font-size:18px;margin:8px 0 12px}
+button{border:0;border-radius:9px;padding:11px 14px;background:linear-gradient(90deg,#6d28d9,#9333ea);color:white;font-weight:bold;width:100%;cursor:pointer}
+button:active{transform:scale(.98)}
+.coupon{background:#171022;border:1px solid #503477;border-radius:12px;padding:16px;margin:24px 0;color:#ddd}
+.coupon h2{margin:0 0 10px;border:0;padding:0;text-align:center}
+.coupon p{text-align:center;color:var(--muted);margin:6px 0 14px}
+.coupon-row{display:flex;gap:8px;max-width:520px;margin:auto}
+.coupon-row input{min-width:0;flex:1;padding:12px;border-radius:9px;border:1px solid #5b4380;background:#0d0915;color:white;font-size:16px;text-transform:uppercase}
+.coupon-row button{width:auto;white-space:nowrap}
+#couponStatus{text-align:center;min-height:20px;margin:12px 0 0;color:#c4b5fd;font-size:14px}
+.coupon-list{text-align:center;font-size:13px;color:#b8aecb;line-height:1.7;margin-top:10px}
+footer{text-align:center;color:#8f849f;font-size:12px;padding:22px}
+@media(max-width:420px){.coupon-row{flex-direction:column}.coupon-row button{width:100%}}
+</style>
+</head>
+<body>
+<header><h1>BLOX PRIME</h1><p>Loja Blox Fruits • Proprietário: BlackR4</p></header>
+<main>
+<section class="coupon">
+ <h2>🎟️ Cupom de desconto</h2>
+ <p>Digite um cupom e aplique antes de comprar.</p>
+ <div class="coupon-row">
+  <input id="couponInput" type="text" placeholder="Digite seu cupom" autocomplete="off" aria-label="Código do cupom">
+  <button type="button" onclick="applyCoupon()">Aplicar cupom</button>
+ </div>
+ <div id="couponStatus" aria-live="polite">Nenhum cupom aplicado.</div>
+ <div class="coupon-list">DESC10 — 10% • BLOX15 — 15% • NATAL25 — 25% • ANO2027 — 30%</div>
+</section>
+<h2>🍇 Frutas físicas</h2>
+<section class="products" id="fruits"></section>
+<h2>🎮 Contas</h2><p style="color:#b8aecb;font-size:13px;margin-top:-8px">Ícones ilustrativos para Godhuman, Sanguine Art e CDK.</p>
+<section class="products" id="accounts"></section>
+<h2>✨ Contas e itens especiais</h2>
+<section class="products" id="special"></section>
+</main>
+<footer>Catálogo demonstrativo. Combine os detalhes da compra pelo WhatsApp. Não há pagamento processado neste site.</footer>
+<script>
+const phone='5581992489882';
+const coupons={DESC10:10,BLOX15:15,NATAL25:25,ANO2027:30};
+let activeCoupon='';
+const fruits=[
+['Dragon East Física','R$ 70,00','🐉'],['Dragon West Física','R$ 80,90','🐲'],
+['Control Física','R$ 8,90','🌀'],['Kitsune Física','R$ 12,90','🦊'],
+['Tiger Física','R$ 7,90','🐯'],['Yeti Física','R$ 7,90','❄️'],
+['Gas Física','R$ 5,50','☁️'],['Venom Física','R$ 10,00','🐍'],
+['Dough Física','R$ 3,50','🍩'],['T-Rex Física','R$ 3,90','🦖'],
+['Rumble Lightning Física','R$ 4,90','⚡'],['Portal Física','R$ 2,90','🟣'],
+['Buddha Física','R$ 2,90','🧘']
+];
+const accounts=[
+['Conta Level 1000','R$ 1,50','🎮'],
+['Conta com God Human','R$ 2,00','🥋','godhuman'],
+['Conta com Sanguine Art','R$ 2,50','🔴','sanguine'],
+['Conta com CDK','R$ 2,30','⚔️','cdk']
+];
+const special=[['Conta com Hellfire','R$ 7,50','🔥'],['Fruta Mítica Aleatória','R$ 2,00','🎁']];
+function moneyToNumber(value){return Number(value.replace('R$','').replace(/\./g,'').replace(',','.').trim())}
+function formatMoney(value){return value.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function applyCoupon(){
+ const code=document.getElementById('couponInput').value.trim().toUpperCase();
+ const status=document.getElementById('couponStatus');
+ if(!coupons[code]){activeCoupon='';status.textContent='Cupom inválido. Confira o código e tente novamente.';return}
+ activeCoupon=code;
+ status.textContent=`Cupom ${code} aplicado: ${coupons[code]}% de desconto!`;
+}
+function render(items,target){
+ document.getElementById(target).innerHTML=items.map(([name,price,emoji,kind])=>`
+ <article class="product">
+  <div class="art"><span class="fallback ${kind ? `game-icon ${kind}` : ''}" role="img" aria-label="Ícone ilustrativo de ${name}">${emoji}</span></div>
+  <h3>${name}</h3><div class="price">${price}</div>
+  <button onclick="buy('${name}','${price}')">Comprar</button>
+ </article>`).join('');
+}
+function buy(name,price){
+ const original=moneyToNumber(price);
+ const discount=activeCoupon?coupons[activeCoupon]:0;
+ const finalPrice=original*(1-discount/100);
+ const shownPrice=formatMoney(finalPrice);
+ const msg=`Olá! Quero comprar ${name}. Preço original: ${price}. ${activeCoupon?`Cupom: ${activeCoupon} (${discount}% OFF). `:''}Total com desconto: ${shownPrice}.`;
+ window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,'_blank');
+}
+render(fruits,'fruits');render(accounts,'accounts');render(special,'special');
+</script>
+</body>
+</html>
